@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <title>智慧詐騙風險分析 DEMO</title>
+    <link rel="stylesheet" href="AnalysisStyles.css">
+    <script defer src="script.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+</head>
+<body>
+
+<h2 style="position: relative;">
+    智慧詐騙風險分析
+    <button type="button" class="btn btn-info btn-sm" id="infoButton" style="position: absolute; right: 0;">
+        <i class="fas fa-star"></i> 說明
+    </button>
+</h2>
+
+<div id="infoText" class="alert alert-info" style="display: none;">
+    輸入訊息，AI幫你看穿詐騙陷阱，安全更有保障！
+</div>
+
+<!-- a href="#">點我前往檔案管理葉面查看保存的內容</a -->
+
+<!-- 顯示分析內容區塊 -->
+<div class="Analyze content">
+    <h3>分析內容</h3>
+    <p class="inputText" id="displayInputContent"></p>
+    <form id="checkKeywordsForm" style="display: none;">
+        <input type="hidden" id="hiddenUserMessage" />
+        <button type="submit" class="btn btn-primary" disabled>檢測關鍵字</button>
+    </form>
+</div>
+
+<!-- 分析結果區塊 -->
+<div class="Analyze results">
+    <h3>分析結果：</h3>
+    <div id="bertResult" class="bert" style="display:none;">
+        <h4>詐騙的機率是:</h4>
+        <p id="scamProbability"></p>
+        <p id="riskMessage"></p>
+    </div>
+    <div id="gptResult" class="gpt" style="display:none;">
+        <h4>分析報告:</h4>
+        <p id="gptResultMessage"></p>
+    </div>
+    <p id="errorMessage" style="color:red;"></p>
+</div>
+
+<!-- 分析輸入區 -->
+<div>
+    <h3>分析內容輸入區</h3>
+    <div class="form-group">
+        <label>選擇一個分析方式：</label>
+        <div>
+            <input type="radio" id="analysisType1" name="analysisType" value="Type1" checked>
+            <label for="analysisType1">詐騙機率有多少？</label>
+        </div>
+        <div>
+            <input type="radio" id="analysisType2" name="analysisType" value="Type2">
+            <label for="analysisType2">詐騙分析報告</label>
+        </div>
+    </div>
+    <label for="inputText">輸入要分析的內容(字數至多不得超過256，分析內容目標越明確，準確度越好)：</label>
+    <textarea id="inputText" rows="4" cols="50"></textarea>
+    <button type="button" id="submitButton">提交</button>
+</div>
+
+<p class="notice">分析結果僅供參考，重要資訊建議多方查證！<br>或撥打165反詐騙專線查詢</p>
+
+<!-- 保存分析結果 -->
+<!--
+<div id="saveAnalysisForm" style="display:none;">
+    <h3>保存分析結果</h3>
+    <div class="form-group">
+        <label for="title">輸入標題 (最多 10 字)：</label>
+        <input type="text" id="title" maxlength="10" class="form-control" required />
+        <span id="titleError" style="color: red; display: none;">請輸入有效的標題，不能只包含空格！</span>
+    </div>
+    <button type="button" id="saveButton">保存分析結果</button>
+</div>
+-->
+</body>
+<script>
+    // 當頁面加載完成後，將焦點設置到輸入框
+    window.onload = function () {
+        document.getElementById("inputText").focus();
+        // 獲取詐騙機率和風險提示的元素
+        var scamProbabilityElement = document.getElementById("scamProbability");
+        var riskMessageElement = document.getElementById("riskMessage");
+
+        // 從元素文本中提取百分比數值部分
+        var probabilityText = scamProbabilityElement.textContent.match(/(\d+\.?\d*)%/);
+        if (probabilityText) {
+            var probabilityValue = parseFloat(probabilityText[1]); // 轉換為浮點數
+
+            // 根據百分比值設置顏色
+            var color;
+            if (probabilityValue >= 70) {
+                color = "#dc3545"; // 高風險 - 紅色
+                /*
+                } else if (probabilityValue >= 50) {
+                    color = "#ff9800"; // 中等風險 - 橙色
+                */
+            } else if (probabilityValue >= 40) {
+                color = "#ffc107"; // 較低風險 - 黃色
+            } else {
+                color = "#28a745"; // 低風險 - 綠色
+            }
+
+            // 設置 scamProbabilityElement 和 riskMessageElement 的文字顏色
+            scamProbabilityElement.style.color = color;
+            riskMessageElement.style.color = color;
+        }
+    };
+</script>
+</html>

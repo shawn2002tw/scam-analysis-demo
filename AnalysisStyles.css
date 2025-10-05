@@ -1,0 +1,135 @@
+/* ========== 全局設定 ========== */
+body {
+    font-family: Arial, sans-serif;
+    color: #333;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 85%;
+    max-width: 900px;
+    margin: 40px auto;
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 30px 40px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* ========== 標題樣式 ========== */
+h2 {
+    color: #004080;
+    margin-bottom: 20px;
+}
+
+h3 {
+    color: #004080;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 1.4em;
+}
+
+h4 {
+    color: #004080;
+    font-weight: bold;
+    margin-bottom: 8px;
+    font-size: 1.2em;
+}
+
+/* ========== 說明提示框 ========== */
+.alert {
+    background-color: #e8f4fd;
+    border-left: 4px solid #2196f3;
+    padding: 10px;
+    border-radius: 4px;
+    margin: 10px 0 20px 0;
+}
+
+/* ========== 分析內容與結果區塊 ========== */
+.Analyze.results {
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.Analyze.results .bert p,
+.Analyze.results .gpt p {
+    color: #dc3545;
+    background-color: #ffffff;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #f0f0f0;
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+/* ========== 表單與輸入樣式 ========== */
+textarea {
+    width: 100%;
+    font-size: 15px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    resize: vertical;
+    margin-top: 8px;
+}
+
+.form-group {
+    margin-bottom: 10px;
+}
+
+/* ========== 按鈕樣式 ========== */
+.btn {
+    display: inline-block;
+    padding: 8px 15px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+}
+
+.btn-info {
+    background-color: #17a2b8;
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background-color: #6c757d;
+    color: #ffffff;
+}
+
+/* ========== 分析結果框樣式 ========== */
+.result-box {
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+    padding: 15px;
+    background-color: #fdfdfd;
+    min-height: 60px;
+    font-size: 15px;
+}
+
+/* ========== 提示文字區塊 ========== */
+p.notice {
+    color: #ff9800;
+    font-size: 0.9em;
+    font-style: italic;
+    margin-top: 20px;
+    padding: 8px;
+    background-color: #fff8e1;
+    border-left: 4px solid #ffa726;
+    text-align: center;
+}
